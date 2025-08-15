@@ -1,0 +1,51 @@
+{% extends "account/base.html" %}
+{% load account_tags %}
+{% load i18n %}
+{% load bootstrap4 %}
+
+{% block head_title %}{% trans "Sign up" %}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col  m-0">
+        <div class="login-box login m-0">
+            <div class="login-card">
+                <div class="image"> 
+                    <img src="{{details.logo.logo.url}}" href="{{details.info.website.url}}" height="100px" style="align-self: center; margin-bottom: 20px;" class="" alt="">
+                </div> 
+                <form method="POST" action="{% url "accounts_signup" %}" autocapitalize="off" {% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>
+                    <legend class="">{% trans "Log in to an existing account" %}</legend>
+
+                    <div class="" style="display: grid; grid-template-columns: repeat(2,1fr);gap: 20px;">
+                        {% csrf_token %}
+                        {% bootstrap_form form layout="inline" %}
+                        {% if redirect_field_value %}
+                            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="btn btn-info">{% trans "Sign up" %}</button>
+                </form>
+                <p class="login-signup">
+                    <small>
+                        {% trans "Already have an account?" %}  <strong><a href="{% urlnext 'accounts_login' %}" class="text-white">{% trans "Log in" %}</a></strong>
+                    </small>
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="col-md-6 bg-dark">
+        {#% include "account/_login_sidebar.html" %#}
+    </div> -->
+</div>
+
+    
+{% endblock %}
+
+{% block scripts %}
+    {{ block.super }}
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#id_username').focus();
+        });
+    </script>
+{% endblock %}
